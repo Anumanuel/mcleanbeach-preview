@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /_build/
+Disallow: /_reference/
+Sitemap: https://mcleanbeach.com.au/sitemap.xml

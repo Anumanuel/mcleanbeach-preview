@@ -1,0 +1,8 @@
+# Working files kept off this public repository
+NOTES.md
+_reference/
+*.docx
+~$*
+node_modules/
+.DS_Store
+Thumbs.db
