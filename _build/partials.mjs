@@ -165,10 +165,10 @@ ${parkMap}
 const opts = (a, b, sel) => Array.from({ length: b - a + 1 }, (_, i) => `<option${a + i === sel ? ' selected' : ''}>${a + i}</option>`).join('');
 export const bookbar = (where = '') => `<form class="bookbar ${where}" action="${URLS.rates}" method="get" target="_blank" data-bookbar novalidate aria-label="Check availability">
       <input type="hidden" name="A" disabled><input type="hidden" name="D" disabled>
-      <div class="bookbar__f bookbar__f--d"><label for="bb-in">Check-in date</label><input id="bb-in" type="date" data-in required></div>
-      <div class="bookbar__f bookbar__f--d"><label for="bb-out">Check-out date</label><input id="bb-out" type="date" data-out required></div>
-      <div class="bookbar__f"><label for="bb-ad">Adults</label><select id="bb-ad" name="AD">${opts(1, 10, 2)}</select></div>
-      <div class="bookbar__f"><label for="bb-ch">Children</label><select id="bb-ch" name="C">${opts(0, 10, 0)}</select></div>
+      <div class="bookbar__f bookbar__f--d">${icon('calendar-days')}<label for="bb-in">Check-in date</label><input id="bb-in" type="date" data-in required></div>
+      <div class="bookbar__f bookbar__f--d">${icon('calendar-days')}<label for="bb-out">Check-out date</label><input id="bb-out" type="date" data-out required></div>
+      <div class="bookbar__f">${icon('users')}<label for="bb-ad">Adults</label><select id="bb-ad" name="AD">${opts(1, 10, 2)}</select></div>
+      <div class="bookbar__f">${icon('users')}<label for="bb-ch">Children</label><select id="bb-ch" name="C">${opts(0, 10, 0)}</select></div>
       <button class="b b-book" type="submit">Check Availability</button>
       <p class="bookbar__err" role="alert" hidden></p>
     </form>`;
@@ -197,7 +197,7 @@ export const reviewsShort = i => `<section class="sec revs revs--short" aria-lab
 export const findUs = `<section class="sec find" id="find-us">
   <div class="wrap split">
     <div class="find__text">
-      <h2>Find us in Deniliquin</h2>
+      <h2>Find us <span class="hl">in Deniliquin</span></h2>
       <p class="lead">1 Butler Street, Deniliquin NSW 2710, on the Edward River in the Murray region of southern NSW.</p>
       <p>Deniliquin is a good base for drives to the historic river ports of Echuca and Moama and to Ned Kelly country around Jerilderie.</p>
       <p class="btns"><a class="b b-solid" href="${URLS.directions}" target="_blank" rel="noopener">${icon('navigation')}Get Directions</a>${mapLink('Park Map')}<a class="b b-line" href="${URLS.map2024}" download="McLean-Beach-Park-Map.pdf">${icon('download')}Download Park Map</a></p>
@@ -207,7 +207,7 @@ export const findUs = `<section class="sec find" id="find-us">
 </section>`;
 export const enquiry = `<section class="enq" id="enquiry"><div class="wrap"><div class="enq__in">
     <div class="enq__hours">
-      ${pic('river-blue', { cls: 'enq__pic', alt: '', pos: '50% 60%', sizes: '(max-width: 991px) 100vw, 480px' })}
+      ${pic('river-blue', { cls: 'enq__pic', alt: '', pos: '50% 60%', sizes: '(max-width: 991px) 100vw, 40vw' })}
       <h2>Reception hours</h2>
       <dl class="hours">
         <div><dt>Monday to Friday</dt><dd>8:30 am – 5:00 pm</dd></div>
@@ -238,7 +238,7 @@ export const enquiry = `<section class="enq" id="enquiry"><div class="wrap"><div
 /** Inner page top: heading and intro beside one photo. */
 export const pagehead = ({ photo, h1, intro, btns = '', pos = '50% 50%' }) => `<section class="ph"><div class="wrap ph__in">
   <div class="ph__text"><h1>${h1}</h1>${intro ? `<p class="lead">${intro}</p>` : ''}${btns}</div>
-  ${pic(photo, { eager: true, pos, cls: 'ph__photo', sizes: '(max-width: 991px) 100vw, 640px', max: 1920 })}
+  ${pic(photo, { eager: true, pos, cls: 'ph__photo', sizes: '(max-width: 991px) 100vw, 60vw', max: 1920 })}
 </div></section>`;
 
 export function page({ file, title, desc, crumb, og, hero, faq, body }) {
@@ -265,8 +265,8 @@ export function page({ file, title, desc, crumb, og, hero, faq, body }) {
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <script>setTimeout(function(){if(!window.__mb)document.documentElement.className='no-js'},6000)</script>
 <noscript><style>.accordion .collapse:not(.show){display:block}</style></noscript>
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/montserrat-latin-wght-normal.woff2" crossorigin>
-<link rel="preload" as="image" type="image/webp" imagesrcset="${m.ws.filter(w => w <= 1920).map(w => `assets/img/${hero}-${w}.webp ${w}w`).join(', ')}" imagesizes="${file === 'index.html' ? '100vw' : '(max-width: 991px) 100vw, 640px'}" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-wght-normal.woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" imagesrcset="${m.ws.filter(w => w <= 1920).map(w => `assets/img/${hero}-${w}.webp ${w}w`).join(', ')}" imagesizes="${file === 'index.html' ? '100vw' : '(max-width: 991px) 100vw, 60vw'}" fetchpriority="high">
 <link rel="stylesheet" href="assets/vendor/bootstrap-5.3.9.custom.min.css">
 <link rel="stylesheet" href="css/style.css">
 <script type="module" src="js/main.js"></script>

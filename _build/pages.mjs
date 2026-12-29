@@ -6,7 +6,7 @@ const cards = [...STAYS, SITES.powered, SITES.unpowered];
 const GROUP = s => s.group || 'Sites';
 const stayCard = s => `<li class="stay" data-g="${GROUP(s)}">
         <div class="stay__photos" data-mini>
-          <ul aria-label="Photos, ${s.name}">${s.card.map(p => `<li>${pic(p, { sizes: '(max-width: 560px) 38vw, (max-width: 1099px) 46vw, 300px', max: 960 })}</li>`).join('')}</ul>
+          <ul aria-label="Photos, ${s.name}">${s.card.map(p => `<li>${pic(p, { sizes: '(max-width: 560px) 38vw, (max-width: 1099px) 46vw, 36vw', max: 960 })}</li>`).join('')}</ul>
           <button type="button" data-prev hidden aria-label="Previous photo, ${s.name}">${icon('chevron-left')}</button><button type="button" data-next hidden aria-label="Next photo, ${s.name}">${icon('chevron-right')}</button>
         </div>
         <div class="stay__body">
@@ -30,11 +30,12 @@ export const home = page({
     <p class="btns">${book()}<a class="b b-line" href="accommodation.html">Explore Accommodation</a><a class="play" href="https://www.youtube.com/watch?v=7zCjsWQHNYI" data-video="7zCjsWQHNYI"><span>${icon('play')}</span>Watch the Park Video</a></p>
   </div>
   <div class="hero__dots" role="group" aria-label="Choose a photo" hidden>${['Edward River at sunset', 'Riverview Glamping Tent', 'Villa balcony over the river', 'Family by the water'].map((t, i) => `<button type="button" aria-pressed="${!i}" aria-label="${t}"></button>`).join('')}</div>
+  <a class="hero__3d" href="${URLS.map2024}" target="_blank" rel="noopener" data-map="3d"><img src="assets/img/park-3d-800.webp" width="800" height="405" alt="" loading="lazy" decoding="async"><span>Explore the Park in 3D</span></a>
   ${bookbar('bookbar--hero')}
 </div></section>
 <section class="stays" id="stays">
   <div class="wrap">
-    <div class="head"><h2>Deniliquin accommodation for couples, families and groups</h2>
+    <div class="head"><h2>Deniliquin accommodation <span class="hl">for couples, families and groups</span></h2>
       <div class="seg" role="group" aria-label="Filter stays" data-filter=".stay" hidden>${['All', 'Glamping', 'Villas', 'Cabins', 'Sites'].map((t, i) => `<button type="button" aria-pressed="${!i}" data-f="${t}">${t}</button>`).join('')}</div></div>
     <ul class="stays__grid">
       ${cards.map(stayCard).join('\n      ')}
@@ -53,38 +54,38 @@ export const home = page({
 </div></div></section>
 <section class="sec welcome"><div class="wrap split">
     <div>
-      <h2>A riverside holiday park in Deniliquin, on the Edward River</h2>
+      <h2>A riverside holiday park <span class="hl">in Deniliquin, on the Edward River</span></h2>
       <p class="lead">McLean Beach Holiday Park sits on the banks of the Edward River in Deniliquin, NSW. The river wraps around the park, so you’re never far from the water, and McLean Beach with its boat ramp is just a short distance away.</p>
       <p>We cater for every kind of getaway: couples’ retreats, family holidays and weekends away with friends. Bring the van or tent and pick one of our large, shaded, grassed sites, stay in a self-contained cabin, or book a villa with a balcony over the river. For something different, try one of our Riverview Glamping Tents.</p>
       <p>Guests tell us they come back for the family atmosphere, the friendly team, the spotless amenities and the river walks.</p>
       <p class="btns"><a class="b b-solid" href="facilities.html">See Our Facilities</a><a class="b b-line" href="accommodation.html">Explore options</a></p>
     </div>
     <div class="trio">
-      ${pic('glamping-tent', { sizes: S + '600px' })}${pic('glamping-dusk', { sizes: '(max-width: 767px) 50vw, 300px' })}${pic('jumping-pillow', { sizes: '(max-width: 767px) 50vw, 300px' })}
+      ${pic('glamping-tent', { sizes: S + '50vw' })}${pic('glamping-dusk', { sizes: '(max-width: 767px) 50vw, 26vw' })}${pic('jumping-pillow', { sizes: '(max-width: 767px) 50vw, 26vw' })}
     </div>
 </div></section>
 <section class="park3" id="map"><div class="wrap"><div class="park3__in">
     <div class="park3__text">
-      <h2>See the park before you arrive</h2>
+      <h2>See the park <span class="hl">before you arrive</span></h2>
       <p>Move around a 3D model of the park, zoom in to the cabins, villas and glamping tents, and find your site by its number. The full park map is here too.</p>
       <p class="btns">${mapLink('Explore in 3D', 'b b-line', { view: '3d', ico: 'box' })}${mapLink('Open Park Map', 'b b-line')}</p>
       <p><a class="link" href="${URLS.map2024}" download="McLean-Beach-Park-Map.pdf">${icon('download')}Download the map (PDF)</a></p>
     </div>
-    <a class="park3__pic" href="${URLS.map2024}" target="_blank" rel="noopener" data-map="3d" tabindex="-1" aria-hidden="true"><img src="assets/img/park-3d-1200.webp" srcset="assets/img/park-3d-800.webp 800w, assets/img/park-3d-1200.webp 1200w, assets/img/park-3d-1800.webp 1800w" sizes="(max-width: 991px) 94vw, 800px" width="1200" height="607" alt="" loading="lazy" decoding="async"></a>
+    <a class="park3__pic" href="${URLS.map2024}" target="_blank" rel="noopener" data-map="3d" tabindex="-1" aria-hidden="true"><img src="assets/img/park-3d-1200.webp" srcset="assets/img/park-3d-800.webp 800w, assets/img/park-3d-1200.webp 1200w, assets/img/park-3d-1800.webp 1800w" sizes="(max-width: 991px) 94vw, 62vw" width="1200" height="607" alt="" loading="lazy" decoding="async"></a>
 </div></div></section>
 <section class="todo sec">
   <div class="wrap">
-    <div class="head"><h2>Fishing, boating and more around Deniliquin</h2><a class="b b-line" href="attractions.html">Explore Things to Do in Deniliquin</a></div>
+    <div class="head"><h2>Fishing, boating and more <span class="hl">around Deniliquin</span></h2><a class="b b-line" href="attractions.html">Explore Things to Do in Deniliquin</a></div>
     <div class="todo__grid">
-      <a class="tile tile--big" href="attractions.html#river">${pic('water-ski', { sizes: S + '720px' })}<span class="tile__t"><b>Boat &amp; water-ski</b>Launch from McLean Beach boat ramp</span></a>
-      <a class="tile" href="attractions.html#fishing">${pic('murray-cod', { sizes: S + '440px', pos: '50% 25%' })}<span class="tile__t"><b>Fish for Murray cod</b>Cast a line in the Edward River</span></a>
-      <a class="tile" href="attractions.html#nature">${pic('island-sanctuary', { sizes: S + '440px' })}<span class="tile__t"><b>Island Sanctuary</b>Home to over 100 bird species</span></a>
+      <a class="tile tile--big" href="attractions.html#river">${pic('water-ski', { sizes: S + '60vw' })}<span class="tile__t"><b>Boat &amp; water-ski</b>Launch from McLean Beach boat ramp</span></a>
+      <a class="tile" href="attractions.html#fishing">${pic('murray-cod', { sizes: S + '40vw', pos: '50% 25%' })}<span class="tile__t"><b>Fish for Murray cod</b>Cast a line in the Edward River</span></a>
+      <a class="tile" href="attractions.html#nature">${pic('island-sanctuary', { sizes: S + '40vw' })}<span class="tile__t"><b>Island Sanctuary</b>Home to over 100 bird species</span></a>
     </div>
     <div class="events"><p>Coming for the <b>Deni Ute Muster</b>, the <b>Fishing Classic</b> or the <b>Easter Tennis Tournament</b>? Festival weekends are peak periods and book out early. Secure your site or cabin now.</p>${book('Book for Festival Dates')}</div>
   </div>
 </section>
 <section class="tour"><div class="wrap tour__in">
-    <div class="tour__video" data-embed="7zCjsWQHNYI">${pic('beach-boats', { sizes: S + '760px', alt: 'Ski boats on the sand at McLean Beach, Deniliquin' })}<a class="tour__play" href="https://www.youtube.com/watch?v=7zCjsWQHNYI"><span>${icon('play')}</span>Play the park video</a></div>
+    <div class="tour__video" data-embed="7zCjsWQHNYI">${pic('beach-boats', { sizes: S + '62vw', alt: 'Ski boats on the sand at McLean Beach, Deniliquin' })}<a class="tour__play" href="https://www.youtube.com/watch?v=7zCjsWQHNYI"><span>${icon('play')}</span>Play the park video</a></div>
     <div class="deal"><h2>Winter specials: <b class="deal__big">Stay 3, Pay 2,</b> plus family deals.</h2><p>Call the office on 03 5881 2448 to book.</p><p class="deal__more">Specials are mid week. Please contact our office directly for family deals and more.</p><p class="btns"><a class="b b-line" href="${PARK.tel}">${icon('phone')}Call 03 5881 2448</a></p></div>
     <div class="tour__text"><h2>Take a look around McLean Beach</h2><a class="link" href="${URLS.youtube}" target="_blank" rel="noopener">More on our YouTube channel</a></div>
 </div></section>
@@ -95,7 +96,7 @@ export const home = page({
       <article class="ar"><a href="cabins-4-sale.html" tabindex="-1" aria-hidden="true">${pic('deluxe-inside', { sizes: '(max-width: 560px) 34vw, 200px', alt: '' })}</a><div><h2>Cabins 4 Sale</h2><p>The perfect chance to call this tranquil water paradise your ‘home away from home’.</p><a class="link" href="cabins-4-sale.html" aria-label="Find out more about cabins 4 sale">Find out more</a></div></article>
     </div>
     <div class="social-card">
-      ${pic('kayak-wide', { sizes: S + '480px' })}
+      ${pic('kayak-wide', { sizes: S + '44vw' })}
       <div data-fb><h2>See what’s happening at the park</h2><p>Photos and news from McLean Beach, on our Facebook page.</p><div class="btns"><button class="b b-solid" type="button" data-fb-load hidden>Show the Facebook feed</button><a class="b b-line" href="${URLS.facebook}" target="_blank" rel="noopener">Follow on Facebook</a></div><div class="paddle__feed" hidden></div></div>
     </div>
 </div></section>
@@ -117,7 +118,7 @@ ${enquiry}`,
 const SPEC = { Kitchen: 'cooking-pot', Bathroom: 'shower-head', 'Heating & cooling': 'thermometer-sun', Outdoor: 'trees', Included: 'package-check' };
 const price = (o, p) => `<div class="price"><p>From <b>$${o}</b> per night (2 guests, off-peak)</p><p>Peak <b>$${p}</b> per night (2 guests)</p></div>`;
 const stayRow = (s, i, tag = 'h3', title = s.name) => `<article class="row1${i % 2 ? ' row1--flip' : ''}" id="${s.id}">
-    <div class="row1__gal">${gallery(s.id, s.name, s.photos, '(max-width: 991px) 100vw, 680px')}</div>
+    <div class="row1__gal">${gallery(s.id, s.name, s.photos, '(max-width: 991px) 100vw, 56vw')}</div>
     <div class="row1__body">
       <${tag}>${title}</${tag}>
       <ul class="facts"><li>${icon('users')}<span>Sleeps<b>Up to ${s.sleeps}</b></span></li><li>${icon('bed-double')}<span>Beds<b>${s.bedsLong}</b></span></li></ul>
@@ -142,21 +143,21 @@ export const accommodation = page({
   ${stayRow(by('glamping'), 0, 'h2', 'Riverview Glamping Tents in Deniliquin')}
 </div></section>
 <section class="kind kind--tint" id="villas" aria-label="Riverview villas"><div class="wrap">
-  <h2 class="kind__h">River-view villas on the Edward River</h2>
+  <h2 class="kind__h">River-view villas <span class="hl">on the Edward River</span></h2>
   ${stayRow(by('riverview-villa'), 1)}
   ${stayRow(by('family-villa'), 0)}
 </div></section>
 <section class="kind" id="cabins" aria-label="Cabins"><div class="wrap">
-  <h2 class="kind__h">Self-contained cabins in Deniliquin</h2>
+  <h2 class="kind__h">Self-contained cabins <span class="hl">in Deniliquin</span></h2>
   ${stayRow(by('family-deluxe'), 1)}
   ${stayRow(by('deluxe'), 0)}
   ${stayRow(by('ensuite'), 1)}
 </div></section>
 <section class="kind kind--tint" id="sites" aria-label="Powered and unpowered sites"><div class="wrap">
   <div class="row1">
-    <div class="row1__gal">${gallery('sites', 'Powered and unpowered sites', SITES.photos, '(max-width: 991px) 100vw, 680px')}</div>
+    <div class="row1__gal">${gallery('sites', 'Powered and unpowered sites', SITES.photos, '(max-width: 991px) 100vw, 56vw')}</div>
     <div class="row1__body">
-      <h2>Powered and unpowered caravan sites in Deniliquin</h2>
+      <h2>Powered and unpowered caravan sites <span class="hl">in Deniliquin</span></h2>
       <p class="lead">Large, shaded, grassed sites for caravans, campers, motorhomes and tents, close to the amenities, camp kitchen and the river. Pets are welcome on all powered and unpowered sites.</p>
       <div class="twoprice"><div><h3>${icon('caravan')}Powered sites</h3>${price(40, 50)}</div><div><h3>${icon('tent')}Unpowered sites</h3>${price(30, 40)}</div></div>
       <h3>Site rules</h3><ul class="ticks"><li>${icon('check')}One tent, camper or caravan per site, maximum 6 people</li><li>${icon('paw-print')}Pets on a lead</li><li>${icon('flame')}Fires only in your own raised drum, outside 1 October – 31 March</li></ul>
@@ -175,7 +176,7 @@ export const accommodation = page({
   </div>
 </section>
 <section class="group sec" id="group-bookings">
-  <div class="wrap split"><div><h2>Group bookings in Deniliquin</h2><p class="lead">Weekend away with friends, a family reunion or a fishing trip with mates? We accept group bookings. Send us your dates and numbers and we’ll find the right mix of cabins and sites.</p><p class="btns"><a class="b b-solid" href="#enquiry" data-type="Group booking">Enquire About a Group Booking</a></p></div>${pic('family-sofa', { cls: 'group__p', sizes: S + '600px', pos: '60% 40%' })}</div>
+  <div class="wrap split"><div><h2>Group bookings <span class="hl">in Deniliquin</span></h2><p class="lead">Weekend away with friends, a family reunion or a fishing trip with mates? We accept group bookings. Send us your dates and numbers and we’ll find the right mix of cabins and sites.</p><p class="btns"><a class="b b-solid" href="#enquiry" data-type="Group booking">Enquire About a Group Booking</a></p></div>${pic('family-sofa', { cls: 'group__p', sizes: S + '50vw', pos: '60% 40%' })}</div>
 </section>
 ${faqs('accommodation', 'Choosing your accommodation', '')}
 ${reviewsShort(0)}
@@ -190,17 +191,17 @@ export const facilities = page({
   body: `${pagehead({ photo: 'jumping-pillow', pos: '50% 60%', h1: 'Facilities at Our Deniliquin Holiday Park', intro: 'Everything you need for an easy stay on the Edward River, from a kids’ play zone to free BBQs and spotless amenities.', btns: `<p class="btns">${mapLink('Park Map')}${mapLink('Explore in 3D', 'b b-line', { view: '3d', ico: 'box' })}</p>` })}
 <section class="fac sec"><div class="wrap fac__kids">
     <div class="fac__t"><h2>Kids’ Play Zone</h2><ul class="ticks">${['Playground under shade sails', 'Giant “Kangaroo Jumper” jumping pillow', 'Basketball hoop'].map(t => `<li>${icon('check')}${t}</li>`).join('')}</ul></div>
-    ${shot('playground', 'facilities', { sizes: S + '620px', cls: 'fac__p1' })}
-    ${shot('playground-shade', 'facilities', { sizes: S + '620px' })}
+    ${shot('playground', 'facilities', { sizes: S + '50vw', cls: 'fac__p1' })}
+    ${shot('playground-shade', 'facilities', { sizes: S + '50vw' })}
 </div></section>
 <section class="fac"><div class="wrap fac__trio">
-    <article><div class="fac__pic">${pic('amenities-basins', { sizes: S + '400px' })}</div><h2>Clean Amenities</h2><ul class="ticks"><li>${icon('shower-head')}Spotlessly clean toilet and shower blocks</li><li>${icon('washing-machine')}Laundries</li></ul></article>
-    <article><div class="fac__pic">${pic('reception', { sizes: S + '400px' })}</div><h2>Services</h2><ul class="ticks"><li>${icon('store')}Kiosk</li><li>${icon('caravan')}Dump point</li></ul></article>
+    <article><div class="fac__pic">${pic('amenities-basins', { sizes: S + '34vw' })}</div><h2>Clean Amenities</h2><ul class="ticks"><li>${icon('shower-head')}Spotlessly clean toilet and shower blocks</li><li>${icon('washing-machine')}Laundries</li></ul></article>
+    <article><div class="fac__pic">${pic('reception', { sizes: S + '34vw' })}</div><h2>Services</h2><ul class="ticks"><li>${icon('store')}Kiosk</li><li>${icon('caravan')}Dump point</li></ul></article>
     <article class="fac__cook"><h2>Cook &amp; Relax</h2><ul class="ticks"><li>${icon('cooking-pot')}Camp kitchen</li><li>${icon('flame')}Free BBQs</li><li>${icon('utensils')}Pizza oven</li></ul></article>
 </div></section>
 <section class="fac sec"><div class="wrap split">
     <div><h2>Fishing &amp; Boating</h2><p class="lead">A short distance to McLean Beach and its boat ramp on the Edward River.</p><p class="btns"><a class="b b-line" href="attractions.html#river">Explore the river</a></p></div>
-    <div class="duo">${shot('beach-boats', 'facilities', { sizes: S + '380px' })}${shot('murray-cod', 'facilities', { sizes: S + '240px' })}</div>
+    <div class="duo">${shot('beach-boats', 'facilities', { sizes: S + '34vw' })}${shot('murray-cod', 'facilities', { sizes: S + '24vw' })}</div>
 </div></section>
 <section class="recep">
   <div class="wrap recep__in"><h2>Reception hours</h2><div><p class="lead">${HOURS}</p><p>Check-in 2:00 pm, check-out 10:00 am. Late check-ins welcome.</p></div></div>
@@ -263,12 +264,12 @@ export const attractions = page({
   body: `${pagehead({ photo: 'beach-boats', pos: '70% 40%', h1: 'Things to Do in Deniliquin', intro: 'Deniliquin sits on the edge of the outback with pleasant weather and plenty to see. Stay at McLean Beach and you’re on the Edward River, with town, the Island Sanctuary and the festival grounds all close by.' })}
 <nav class="jump" aria-label="Things to do" data-jump><div class="wrap"><ul>${[['river', 'On the River'], ['fishing', 'Fishing'], ['nature', 'Nature'], ['tour-around', 'Tour Around'], ['wine-dine', 'Wine &amp; Dine'], ['festivals', 'Festivals']].map(([a, t]) => `<li><a href="#${a}">${t}</a></li>`).join('')}</ul></div></nav>
 <section class="att sec" id="river"><div class="wrap split split--wide">
-  <div><h2>Boating, water-skiing and kayaking on the Edward River</h2><p>Fish, boat and kayak along the tranquil Edward River. Launch at the McLean Beach boat ramp, a short distance from the park, for a day of water-skiing, or paddle the calm stretches at your own pace.</p><p class="btns">${book('Book Your River Getaway')}</p></div>
-  <div class="trio">${shot('water-ski', 'attractions', { sizes: S + '640px' })}${shot('kayak', 'attractions', { sizes: '(max-width: 767px) 50vw, 310px' })}${shot('paddleboard', 'attractions', { sizes: '(max-width: 767px) 50vw, 310px' })}</div>
+  <div><h2>Boating, water-skiing and kayaking <span class="hl">on the Edward River</span></h2><p>Fish, boat and kayak along the tranquil Edward River. Launch at the McLean Beach boat ramp, a short distance from the park, for a day of water-skiing, or paddle the calm stretches at your own pace.</p><p class="btns">${book('Book Your River Getaway')}</p></div>
+  <div class="trio">${shot('water-ski', 'attractions', { sizes: S + '52vw' })}${shot('kayak', 'attractions', { sizes: '(max-width: 767px) 50vw, 26vw' })}${shot('paddleboard', 'attractions', { sizes: '(max-width: 767px) 50vw, 26vw' })}</div>
 </div></section>
 <section class="att att--fish" id="fishing"><div class="wrap split">
   ${pic('murray-cod', { sizes: S + '44vw' })}
-  <div><h2>Murray cod fishing in Deniliquin</h2><p>Try your luck catching the famous Murray cod. Fish from the river bank or take the boat out from McLean Beach. A NSW recreational fishing licence is required, and Murray cod have seasons and size limits, so check the current rules first: <a href="https://www.dpird.nsw.gov.au/fishing/recreational" target="_blank" rel="noopener">NSW DPI recreational fishing</a>.</p><p class="btns">${book('Book Your Fishing Trip')}</p></div>
+  <div><h2>Murray cod fishing <span class="hl">in Deniliquin</span></h2><p>Try your luck catching the famous Murray cod. Fish from the river bank or take the boat out from McLean Beach. A NSW recreational fishing licence is required, and Murray cod have seasons and size limits, so check the current rules first: <a href="https://www.dpird.nsw.gov.au/fishing/recreational" target="_blank" rel="noopener">NSW DPI recreational fishing</a>.</p><p class="btns">${book('Book Your Fishing Trip')}</p></div>
 </div></section>
 <section class="att sec" id="nature"><div class="wrap">
   <h2>Get close to nature</h2>
@@ -282,13 +283,13 @@ export const attractions = page({
 </div></section>
 <section class="att att--tour" id="tour-around"><div class="wrap split split--top">
   <div class="att__tourp">${shot('peppin-schoolroom', 'attractions', { sizes: S + '40vw' })}</div>
-  <div><h2>Tour around Deniliquin and the Murray region</h2>
+  <div><h2>Tour around Deniliquin <span class="hl">and the Murray region</span></h2>
   ${places([['Ute on a Pole', 'Deniliquin’s famous landmark and a must for photos'], ['Peppin Heritage Centre', 'Historic centre in the old Deniliquin schoolhouse'], ['Stevens Weir and Lawson Syphon', 'View the engineering of Stevens Weir and Lawson Syphon'], ['Ned Kelly country around Jerilderie', 'Explore Ned Kelly country around Jerilderie'], ['Historic river ports of Moama and Echuca', 'Drive to the historic river ports of Moama and Echuca'], ['Long Paddock', 'Follow the historic stock route']])}
   <p>More ideas: <a href="https://visitdeni.com.au/" target="_blank" rel="noopener">Visit Deni, official visitor information</a></p></div>
 </div></section>
 <section class="att att--wine sec" id="wine-dine"><div class="wrap att__wine"><h2>Wine and dine in Deni</h2><p class="lead">Visit local cafés and enjoy a meal at a country pub, all a short walk or drive from the park.</p></div></section>
 <section class="fest" id="festivals"><div class="wrap">
-  <h2>Festivals and events in Deniliquin</h2>
+  <h2>Festivals and events <span class="hl">in Deniliquin</span></h2>
   <ul class="fest__list">
     <li><h3>Deni Ute Muster</h3><p>Deniliquin’s biggest festival, held on the October long weekend. <a href="https://www.deniutemuster.com.au/" target="_blank" rel="noopener">deniutemuster.com.au</a></p></li>
     <li><h3>Fishing Classic</h3><p>Deniliquin’s local fishing competition</p></li>

@@ -85,9 +85,9 @@ export async function initPark(box, { calm, small }) {
 
   // Site numbers: small signs that appear when you zoom in
   const signs = [...data.sites.map(s => ({ n: s[0], at: s.slice(1, 4), where: s[4] })), ...data.cabins.map(c => ({ n: c[0].replace(/(\D+)(\d+)/, '$1 $2'), at: [c[1], c[2] + 4.5, c[3]], where: '' }))];
-  await document.fonts?.load?.('700 26px "Montserrat Variable"').catch(() => {});
+  await document.fonts?.load?.('700 26px "Roboto Variable"').catch(() => {});
   const CW = 112, CH = 48, COLS = 9, rows = Math.ceil(signs.length / COLS), ac = document.createElement('canvas'); ac.width = CW * COLS; ac.height = CH * rows; const g2 = ac.getContext('2d');
-  g2.font = '700 26px "Montserrat Variable", sans-serif'; g2.textAlign = 'center'; g2.textBaseline = 'middle';
+  g2.font = '700 26px "Roboto Variable", sans-serif'; g2.textAlign = 'center'; g2.textBaseline = 'middle';
   signs.forEach((s, i) => { const x = i % COLS * CW, y = (i / COLS | 0) * CH, w = Math.min(CW - 6, g2.measureText(s.n).width + 26); g2.fillStyle = '#fff'; g2.beginPath(); g2.roundRect(x + (CW - w) / 2, y + 5, w, CH - 10, 19); g2.fill(); g2.fillStyle = '#06344C'; g2.fillText(s.n, x + CW / 2, y + CH / 2 + 2); });
   const sg = new T.InstancedBufferGeometry(); sg.setAttribute('position', new T.BufferAttribute(new Float32Array([-.5, 0, 0, .5, 0, 0, .5, 1, 0, -.5, 1, 0]), 3)); sg.setIndex([0, 1, 2, 0, 2, 3]);
   sg.setAttribute('at', new T.InstancedBufferAttribute(new Float32Array(signs.flatMap(s => [s.at[0], s.at[1] + 3.4, s.at[2]])), 3)); sg.setAttribute('cell', new T.InstancedBufferAttribute(new Float32Array(signs.flatMap((_, i) => [i % COLS, i / COLS | 0])), 2)); sg.instanceCount = signs.length;
