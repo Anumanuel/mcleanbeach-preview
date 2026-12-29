@@ -10,11 +10,11 @@ const feature = (name, fn) => { try { fn(); } catch (e) { console.error(`[${name
 /* Header, menus, current page */
 feature('header', () => {
   const bar = $('.bar');
-  const solid = () => bar.classList.toggle('is-solid', scrollY > 60);
-  solid(); addEventListener('scroll', solid, { passive: true });
+  const stuck = () => bar.classList.toggle('is-stuck', scrollY > 44);
+  stuck(); addEventListener('scroll', stuck, { passive: true });
 
   const here = location.pathname.split('/').pop() || 'index.html';
-  $$('.nav a, .menu a, .foot__nav a').forEach(a => { if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page'); });
+  $$('.nav a, .menu__nav a, .foot__nav a').forEach(a => { if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page'); });
 
   const subs = $$('.sub-btn');
   const shut = keep => subs.forEach(b => b !== keep && b.setAttribute('aria-expanded', 'false'));
@@ -28,6 +28,19 @@ feature('header', () => {
   const menu = $('#menu');
   menu.addEventListener('click', e => { if (e.target.closest('a[href*="#"]')) Offcanvas.getInstance(menu)?.hide(); });
   $('[data-year]').textContent = new Date().getFullYear();
+});
+
+/* Hero photos: change only when someone picks one */
+feature('hero photos', () => {
+  const box = $('[data-hero]'), dots = $('.hero__dots'); if (!box) return;
+  const b = $$('button', dots); let slides = [$('picture', box)], turn = 0, now = 0;
+  const load = () => { const t = $('template', box); if (!t) return; const extra = [...t.content.children]; extra.forEach(p => p.classList.add('is-off')); t.replaceWith(...extra); slides = $$('picture', box); };
+  const show = async i => { load(); now = i; const n = ++turn, img = $('img', slides[i]); img.loading = 'eager'; b.forEach((x, k) => x.setAttribute('aria-pressed', String(k === i))); await img.decode().catch(() => {}); if (n === turn) slides.forEach((s, k) => s.classList.toggle('is-off', k !== i)); };
+  b.forEach((x, i) => x.addEventListener('click', () => show(i))); dots.hidden = false;
+  // on phones: swipe the photo sideways
+  const area = box.closest('.hero__box'); let from = null;
+  area.addEventListener('touchstart', e => { from = e.touches.length === 1 && !e.target.closest('form') ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
+  area.addEventListener('touchend', e => { if (!from) return; const t = e.changedTouches[0], x = t.clientX - from[0], y = t.clientY - from[1]; from = null; if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.5) show((now + (x < 0 ? 1 : b.length - 1)) % b.length); }, { passive: true });
 });
 
 /* Links to a closed accordion panel open it */
@@ -192,18 +205,18 @@ feature('facebook', () => {
 const press = (group, btn) => $$('button', group).forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
 feature('filters', () => {
   const g = $('[data-filter]');
-  if (g) { g.hidden = false; const rows = $$('.cmp tbody tr'); g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; press(g, b); rows.forEach(r => r.hidden = b.dataset.f !== 'All' && r.dataset.g !== b.dataset.f); }); }
+  if (g) { g.hidden = false; const rows = $$(g.dataset.filter); g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; press(g, b); rows.forEach(r => r.hidden = b.dataset.f !== 'All' && r.dataset.g !== b.dataset.f); }); }
   const s = $('[data-season]');
   if (s) { s.hidden = false; const t = $('[data-rates]'); t.dataset.on = 'off'; s.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; press(s, b); t.dataset.on = b.dataset.s; }); }
 });
 
 window.__mb = true;
 
-/* Motion and WebGL load last, so they never hold up the page */
-const idle = fn => 'requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 300);
-const ready = document.readyState === 'complete' ? Promise.resolve() : new Promise(r => addEventListener('load', r, { once: true }));
-ready.then(() => {
-  idle(() => import('./motion.js').then(m => m.initMotion({ calm: calm.matches })).catch(e => console.error('[motion]', e)));
-  const scene = $('[data-scene]');
-  if (scene && !calm.matches) setTimeout(() => idle(() => import('./river-hero.js').then(m => m.initRiver(scene)).catch(() => scene.classList.remove('is-live'))), 400);
+/* Park map pop-up: its code loads on the first click. Without it the links open the PDF. */
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-map]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault(); const menu = Offcanvas.getInstance($('#menu')); if (menu && $('#menu').classList.contains('show')) menu.hide();
+  import('./map.js').then(m => m.openMap(a.dataset.map, a.closest('#menu') ? $('.bar__menu') : a)).catch(e => { console.error('[Park map]', e); location.href = a.href; });
 });
+// Links ending in #park-map or #park-3d open it straight away
+if (/^#park-(map|3d)$/.test(location.hash)) import('./map.js').then(m => m.openMap(location.hash === '#park-3d' ? '3d' : 'map', $('[data-map]')));

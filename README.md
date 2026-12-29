@@ -1,6 +1,6 @@
 # McLean Beach Holiday Park: website redesign
 
-A static seven-page site for McLean Beach Holiday Park, Deniliquin NSW. HTML, CSS and vanilla JavaScript, with Bootstrap, GSAP and Three.js stored locally.
+A static seven-page site for McLean Beach Holiday Park, Deniliquin NSW. HTML, CSS and vanilla JavaScript, with Bootstrap and Three.js stored locally. The interactive 3D park was modelled in Blender.
 
 - **Preview:** https://anumanuel.github.io/mcleanbeach-preview/
 - **Run it locally:** `node _build/serve.mjs`, then open http://localhost:8080

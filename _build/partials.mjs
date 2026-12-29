@@ -7,15 +7,18 @@ export const icon = (n, c = '') => `<svg class="ico ${c}" aria-hidden="true" foc
 const strip = s => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
 
 /** Responsive photo. Only the hero passes eager:true. */
-export function pic(slug, { sizes = '100vw', cls = '', eager = false, alt, max = 9999, reveal = false, pos, phone } = {}) {
+export function pic(slug, { sizes = '100vw', cls = '', eager = false, alt, max = 9999, pos } = {}) {
   const m = IMG[slug]; if (!m) throw new Error('No image ' + slug);
   const ws = m.ws.filter(w => w <= max); const list = ws.length ? ws : [m.ws[0]];
   const j = m.jpg.filter(w => w <= max).pop() || m.jpg[0];
   const h = Math.round(j * m.h / m.w);
-  return `<picture${cls ? ` class="${cls}"` : ''}${reveal ? ' data-reveal' : ''}>${phone ? `<source media="(max-width: 767px)" type="image/webp" srcset="assets/img/${phone}.webp"><source media="(max-width: 767px)" srcset="assets/img/${phone}.jpg">` : ''}<source type="image/webp" srcset="${list.map(w => `assets/img/${slug}-${w}.webp ${w}w`).join(', ')}" sizes="${sizes}"><img src="assets/img/${slug}-${j}.jpg" width="${j}" height="${h}" alt="${attr(alt ?? ALT[slug])}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${pos ? ` style="object-position:${pos}"` : ''}></picture>`;
+  return `<picture${cls ? ` class="${cls}"` : ''}><source type="image/webp" srcset="${list.map(w => `assets/img/${slug}-${w}.webp ${w}w`).join(', ')}" sizes="${sizes}"><img src="assets/img/${slug}-${j}.jpg" width="${j}" height="${h}" alt="${attr(alt ?? ALT[slug])}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${pos ? ` style="object-position:${pos}"` : ''}></picture>`;
 }
 export const big = slug => { const m = IMG[slug]; return `assets/img/${slug}-${m.ws[m.ws.length - 1]}.webp`; };
 export const book = (label = 'Book Now', cls = '') => `<a class="b b-book ${cls}" href="${URLS.book}" target="_blank" rel="noopener">${label}</a>`;
+
+/** Opens the park map pop-up. Without JavaScript the link goes to the PDF. view: 'map' or '3d' */
+export const mapLink = (label, cls = 'b b-line', { view = 'map', href = URLS.map2019, ico = 'map' } = {}) => `<a class="${cls}" href="${href}" target="_blank" rel="noopener" data-map="${view}">${ico ? icon(ico) : ''}${label}</a>`;
 
 /** Photo that opens in the lightbox. Photos sharing a group are browsed together. */
 export const shot = (slug, group, o = {}) => `<a class="shot ${o.cls || ''}" href="${big(slug)}" data-lightbox="${group}" data-caption="${attr(CAP[slug] || o.caption || ALT[slug])}">${pic(slug, o)}<span class="shot__zoom">${icon('expand')}</span></a>`;
@@ -52,13 +55,13 @@ const social = cls => `<ul class="social ${cls}">
 export const header = `<a class="skip" href="#main">Skip to content</a>
 <aside class="strip" aria-label="Contact details">
   <div class="wrap strip__in">
-    <a href="${PARK.tel}">Call <b>${PARK.phone}</b></a>
-    <a class="strip__mail" href="mailto:${PARK.email}">${PARK.email}</a>
-    <a class="strip__addr" href="${URLS.google}" target="_blank" rel="noopener">1 Butler Street, Deniliquin NSW 2710</a>
+    <a href="${PARK.tel}">${icon('phone')}${PARK.phone}</a>
+    <a class="strip__mail" href="mailto:${PARK.email}">${icon('mail')}${PARK.email}</a>
+    <a class="strip__addr" href="${URLS.google}" target="_blank" rel="noopener">${icon('map-pin')}1 Butler Street, Deniliquin NSW 2710</a>
     <span class="strip__open">Reception open 7 days</span>
   </div>
 </aside>
-<header class="bar" id="top">
+<header class="bar" id="top"><div class="wrap bar__in">
   <a class="brand" href="index.html"><img src="assets/img/logo.png" width="480" height="150" alt="McLean Beach Holiday Park, Deniliquin – home"></a>
   <nav class="nav" aria-label="Main">
     <ul>
@@ -66,25 +69,59 @@ ${NAV.map(([h, t, sub]) => sub
   ? `      <li class="has-sub"><a href="${h}">${t}</a><button type="button" class="sub-btn" aria-expanded="false" aria-label="Show ${t} menu">${icon('chevron-down')}</button>
         <ul class="sub">${sub.map(([a, s]) => `<li><a href="${h}${a}">${s}</a></li>`).join('')}</ul></li>`
   : `      <li><a href="${h}">${t}</a></li>`).join('\n')}
-      <li><a class="nav__map" href="${URLS.map2019}" target="_blank" rel="noopener">${icon('map')}Park Map</a></li>
     </ul>
   </nav>
-  <a class="b b-book bar__book" href="${URLS.book}" target="_blank" rel="noopener"><span>Book Now</span><small>Great rates on stays</small></a>
-  <a class="bar__menu" href="#footer-nav" data-bs-toggle="offcanvas" data-bs-target="#menu" role="button" aria-controls="menu" aria-label="Open menu">${icon('menu')}</a>
-</header>
+  <div class="bar__act">
+    ${mapLink('Park Map', 'b b-line bar__map')}
+    <a class="b b-book" href="${URLS.book}" target="_blank" rel="noopener">Book Now</a>
+    <a class="bar__menu" href="#footer-nav" data-bs-toggle="offcanvas" data-bs-target="#menu" role="button" aria-controls="menu" aria-label="Open menu">${icon('menu')}</a>
+  </div>
+</div></header>
 <div class="offcanvas offcanvas-end menu" tabindex="-1" id="menu" aria-label="Menu">
-  <div class="menu__top"><span class="menu__logo"><img src="assets/img/logo.png" width="480" height="150" alt="McLean Beach Holiday Park" loading="lazy"></span><button type="button" class="menu__x" data-bs-dismiss="offcanvas" aria-label="Close menu">${icon('x')}</button></div>
+  <div class="menu__top"><img src="assets/img/logo.png" width="480" height="150" alt="McLean Beach Holiday Park" loading="lazy"><button type="button" class="round" data-bs-dismiss="offcanvas" aria-label="Close menu">${icon('x')}</button></div>
   <nav class="menu__nav" aria-label="Mobile">
     <ul>
 ${NAV.map(([h, t, sub], i) => sub
   ? `      <li><div class="menu__row"><a href="${h}">${t}</a><button type="button" data-bs-toggle="collapse" data-bs-target="#m${i}" aria-expanded="false" aria-controls="m${i}" aria-label="Show ${t} sections">${icon('chevron-down')}</button></div>
         <ul class="collapse menu__sub" id="m${i}">${sub.map(([a, s]) => `<li><a href="${h}${a}">${s}</a></li>`).join('')}</ul></li>`
   : `      <li><div class="menu__row"><a href="${h}">${t}</a></div></li>`).join('\n')}
-      <li><div class="menu__row"><a href="${URLS.map2019}" target="_blank" rel="noopener">Park Map</a></div></li>
     </ul>
   </nav>
-  <div class="menu__foot"><p><a href="${PARK.tel}">${PARK.phone}</a><br><a href="mailto:${PARK.email}">${PARK.email}</a><br>${PARK.address}</p>${social('')}</div>
+  <div class="menu__foot"><div class="btns">${book('Book Now')}${mapLink('Park Map')}</div><p>Great rates on stays when you book direct.</p><p><a href="${PARK.tel}">${PARK.phone}</a><br><a href="mailto:${PARK.email}">${PARK.email}</a><br>${PARK.address}</p>${social('')}</div>
 </div>`;
+
+// Park map pop-up: 3D model, the printed map and Google's satellite view. main.js and js/map.js run it.
+const PLACES = [['reception', 'Reception and kiosk'], ['glamping', 'Glamping tents'], ['villas', 'Riverview villas'], ['cabins-w', 'Cabins 1 to 4'], ['cabins-e', 'Cabins 5 to 9'], ['cabins-r', 'Cabins 10 and 11'], ['play', 'Playground'], ['kitchen', 'Camp kitchen'], ['camp', 'Camp sites'], ['ramp', 'Boat ramp']];
+export const parkMap = `<div class="modal fade pm" id="park-map" tabindex="-1" aria-labelledby="pm-h" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+  <div class="pm__top">
+    <h2 id="pm-h">Park map</h2>
+    <div class="seg pm__tabs" role="tablist" aria-label="Map views">
+      <button type="button" role="tab" id="pm-t-map" aria-controls="pm-map" aria-selected="true" data-view="map">${icon('map')}Map</button>
+      <button type="button" role="tab" id="pm-t-3d" aria-controls="pm-3d" aria-selected="false" tabindex="-1" data-view="3d">${icon('box')}3D park</button>
+      <button type="button" role="tab" id="pm-t-sat" aria-controls="pm-sat" aria-selected="false" tabindex="-1" data-view="sat">${icon('satellite')}Satellite</button>
+    </div>
+    <a class="b b-solid pm__dl" href="${URLS.map2024}" download="McLean-Beach-Park-Map.pdf">${icon('download')}<span>Download PDF</span></a>
+    <button type="button" class="round pm__x" data-bs-dismiss="modal" aria-label="Close park map">${icon('x')}</button>
+  </div>
+  <div class="pm__body">
+    <div class="pm__pane" id="pm-map" role="tabpanel" aria-labelledby="pm-t-map">
+      <div class="pm__sheet" tabindex="0" role="group" aria-label="Park map. Drag to move, scroll or pinch to zoom. Arrow, plus and minus keys also work."><img data-src="assets/img/park-map.webp" width="2000" height="2829" alt="Map of McLean Beach Holiday Park showing numbered sites, cabins, villas, glamping tents, amenities blocks, camp kitchen, playground, kiosk, boat ramp and the Edward River"></div>
+    </div>
+    <div class="pm__pane" id="pm-3d" role="tabpanel" aria-labelledby="pm-t-3d" hidden>
+      <div class="p3" data-park3d>
+        <div class="p3__stage"><img class="p3__still" data-src="assets/img/park-3d-1200.webp" width="1200" height="607" alt="3D model of the park beside the Edward River"></div>
+        <div class="p3__pins"></div>
+        <p class="p3__wait" role="status">Loading the 3D park</p>
+        <form class="p3__find" hidden><label for="p3-site">Find your site</label><div><input id="p3-site" type="text" autocomplete="off" placeholder="212 or CP5" maxlength="8"><button type="submit" class="round" aria-label="Find site">${icon('search')}</button></div><p role="status"></p></form>
+        <div class="p3__card" hidden></div>
+        <ul class="p3__go" aria-label="Go to" hidden>${PLACES.map(([k, t]) => `<li><button type="button" data-go="${k}">${t}</button></li>`).join('')}</ul>
+      </div>
+    </div>
+    <div class="pm__pane" id="pm-sat" role="tabpanel" aria-labelledby="pm-t-sat" hidden></div>
+    <div class="pm__zoom" role="group" aria-label="Map controls"><button type="button" class="round" data-z="in" aria-label="Zoom in">${icon('plus')}</button><button type="button" class="round" data-z="out" aria-label="Zoom out">${icon('minus')}</button><button type="button" class="round" data-z="left" aria-label="Turn left" hidden>${icon('rotate-cw')}</button><button type="button" class="round" data-z="right" aria-label="Turn right" hidden>${icon('rotate-ccw')}</button><button type="button" class="round" data-z="reset" aria-label="Reset view">${icon('expand')}</button></div>
+  </div>
+  <p class="pm__note" data-note></p>
+</div></div></div>`;
 
 export const footer = `<footer class="foot">
   <div class="wrap foot__in">
@@ -97,7 +134,7 @@ export const footer = `<footer class="foot">
       <div><h2>Stay</h2><ul>
         <li><a href="accommodation.html#glamping">Riverview Glamping Tents</a></li><li><a href="accommodation.html#villas">Riverview Villas</a></li><li><a href="accommodation.html#cabins">Cabins</a></li><li><a href="accommodation.html#sites">Powered Sites</a></li><li><a href="accommodation.html#sites">Unpowered Sites</a></li><li><a href="accommodation.html#group-bookings">Group Bookings</a></li></ul></div>
       <div><h2>Explore</h2><ul>
-        <li><a href="facilities.html">Facilities</a></li><li><a href="attractions.html">Things to Do in Deniliquin</a></li><li><a href="rates-terms.html">Rates &amp; Terms</a></li><li><a href="cabins-4-sale.html">Cabins 4 Sale</a></li><li><a href="${URLS.map2019}" target="_blank" rel="noopener">Park Map</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <li><a href="facilities.html">Facilities</a></li><li><a href="attractions.html">Things to Do in Deniliquin</a></li><li><a href="rates-terms.html">Rates &amp; Terms</a></li><li><a href="cabins-4-sale.html">Cabins 4 Sale</a></li><li>${mapLink('Park Map', '', { ico: '' })}</li><li>${mapLink('Explore the Park in 3D', '', { ico: '', view: '3d' })}</li><li><a href="contact.html">Contact</a></li></ul></div>
     </nav>
     <div class="foot__contact"><h2>Contact</h2>
       <p class="foot__tel"><a href="${PARK.tel}">${PARK.phone}</a></p>
@@ -114,6 +151,7 @@ export const footer = `<footer class="foot">
   <a class="dock__book" href="${URLS.book}" target="_blank" rel="noopener">Book Now</a>
   <a href="${URLS.directions}" target="_blank" rel="noopener">${icon('navigation')}Directions</a>
 </nav>
+${parkMap}
 <div class="modal fade lb" id="lightbox" tabindex="-1" aria-label="Photo viewer" aria-hidden="true"><div class="modal-dialog modal-fullscreen"><div class="modal-content">
   <button type="button" class="lb__x" data-bs-dismiss="modal" aria-label="Close photo viewer">${icon('x')}</button>
   <button type="button" class="lb__nav lb__nav--p" data-lb="-1" aria-label="Previous photo">${icon('chevron-left')}</button>
@@ -140,7 +178,7 @@ export const accordion = (id, items, open = []) => `<div class="accordion acc" i
 ${items.map(([q, a], i) => `      <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button${open.includes(i) ? '' : ' collapsed'}" type="button" data-bs-toggle="collapse" data-bs-target="#${id}-${i}" aria-expanded="${open.includes(i)}" aria-controls="${id}-${i}">${q}</button></h3>
         <div id="${id}-${i}" class="accordion-collapse collapse${open.includes(i) ? ' show' : ''}"><div class="accordion-body">${/^<(ul|p)/.test(a) ? a : `<p>${a}</p>`}</div></div></div>`).join('\n')}
     </div>`;
-export const faqs = (key, h2, extra = '', river = '') => `<section class="sec faq" id="faqs"${river}>
+export const faqs = (key, h2, extra = '') => `<section class="sec faq" id="faqs">
   <div class="wrap faq__in">
     <div class="faq__head"><h2>${h2}</h2>${extra}</div>
     ${accordion('faq', FAQ[key], [0])}
@@ -156,29 +194,29 @@ export const reviewsShort = i => `<section class="sec revs revs--short" aria-lab
 </section>`;
 
 // Shared blocks: identical on every page
-export const findUs = `<section class="sec find" id="find-us" data-river="98.5,0 47.5,1.350s 47.5,-1.300s 2,100" data-river-m="97.500,1 97.500,58 97.500,99">
-  <div class="wrap find__in">
+export const findUs = `<section class="sec find" id="find-us">
+  <div class="wrap split">
     <div class="find__text">
       <h2>Find us in Deniliquin</h2>
       <p class="lead">1 Butler Street, Deniliquin NSW 2710, on the Edward River in the Murray region of southern NSW.</p>
       <p>Deniliquin is a good base for drives to the historic river ports of Echuca and Moama and to Ned Kelly country around Jerilderie.</p>
-      <p class="btns"><a class="b b-solid" href="${URLS.directions}" target="_blank" rel="noopener">Get Directions</a><a class="b b-line" href="${URLS.map2019}" target="_blank" rel="noopener">Download Park Map (PDF)</a></p>
+      <p class="btns"><a class="b b-solid" href="${URLS.directions}" target="_blank" rel="noopener">${icon('navigation')}Get Directions</a>${mapLink('Park Map')}<a class="b b-line" href="${URLS.map2024}" download="McLean-Beach-Park-Map.pdf">${icon('download')}Download Park Map</a></p>
     </div>
     <div class="find__map"><iframe src="${URLS.embed}" title="Google map showing McLean Beach Holiday Park, 1 Butler Street, Deniliquin" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
   </div>
 </section>`;
-export const enquiry = `<section class="enq" id="enquiry">
-  ${pic('river-blue', { cls: 'enq__bg', alt: '', pos: '50% 60%', sizes: '(max-width: 991px) 1000px, 100vw' })}
-  <div class="enq__in">
+export const enquiry = `<section class="enq" id="enquiry"><div class="wrap"><div class="enq__in">
     <div class="enq__hours">
+      ${pic('river-blue', { cls: 'enq__pic', alt: '', pos: '50% 60%', sizes: '(max-width: 991px) 100vw, 480px' })}
       <h2>Reception hours</h2>
       <dl class="hours">
         <div><dt>Monday to Friday</dt><dd>8:30 am – 5:00 pm</dd></div>
         <div><dt>Saturday and Sunday</dt><dd>9:00 am – 4:00 pm</dd></div>
         <div><dt>Winter <span>(1 June – 1 September)</span></dt><dd>8:30 am – 4:00 pm</dd></div>
+        <div><dt>Check-in</dt><dd>2:00 pm</dd></div>
+        <div><dt>Check-out</dt><dd>10:00 am</dd></div>
       </dl>
       <p>Hours may be extended in peak season. Late check-ins welcome when arranged before 5:00 pm.</p>
-      <dl class="inout"><div><dt>Check-in</dt><dd>2:00 pm</dd></div><div><dt>Check-out</dt><dd>10:00 am</dd></div></dl>
     </div>
     <div class="enq__panel">
       <h2>Contact us</h2>
@@ -191,21 +229,19 @@ export const enquiry = `<section class="enq" id="enquiry">
         <div class="f f--half"><label for="f-dates">Dates</label><input id="f-dates" name="dates"></div>
         <div class="f"><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="4"></textarea></div>
         <div class="f f--hp" aria-hidden="true"><label for="f-web">Leave this empty</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
-        <button class="b b-white" type="submit">Get in touch</button>
+        <button class="b b-solid" type="submit">Get in touch</button>
         <div class="form__msg" role="status" tabindex="-1" hidden></div>
       </form>
     </div>
-  </div>
-</section>`;
+</div></div></section>`;
 
-/** Inner page top: photo with a white "river bank" cut in to it that carries the H1. */
-export const pagehead = ({ photo, scene, h1, intro, btns = '', inset = '', pos = '50% 50%' }) => `<section class="ph${inset ? ' ph--inset' : ''}">
-  <div class="ph__photo"${scene ? ` data-scene="${scene}"` : ' data-parallax'}>${pic(photo, { eager: true, pos })}</div>
-  ${inset}
-  <div class="ph__bank"><h1>${h1}</h1>${intro ? `<p class="lead">${intro}</p>` : ''}${btns}</div>
-</section>`;
+/** Inner page top: heading and intro beside one photo. */
+export const pagehead = ({ photo, h1, intro, btns = '', pos = '50% 50%' }) => `<section class="ph"><div class="wrap ph__in">
+  <div class="ph__text"><h1>${h1}</h1>${intro ? `<p class="lead">${intro}</p>` : ''}${btns}</div>
+  ${pic(photo, { eager: true, pos, cls: 'ph__photo', sizes: '(max-width: 991px) 100vw, 640px', max: 1920 })}
+</div></section>`;
 
-export function page({ file, title, desc, crumb, og, hero, faq, body, scene }) {
+export function page({ file, title, desc, crumb, og, hero, faq, body }) {
   const url = PARK.site + (file === 'index.html' ? '' : file); const m = IMG[hero];
   const ld = [{ '@context': 'https://schema.org', '@type': ['Campground', 'LodgingBusiness'], '@id': PARK.site + '#park', name: PARK.name, url: PARK.site, telephone: '+61 3 5881 2448', email: PARK.email,
     image: `${PARK.site}assets/img/river-sunburst-1600.webp`, logo: `${PARK.site}assets/img/logo.png`, priceRange: '$30 – $305', petsAllowed: true, checkinTime: '14:00', checkoutTime: '10:00',
@@ -222,7 +258,7 @@ export function page({ file, title, desc, crumb, og, hero, faq, body, scene }) {
 <title>${attr(title)}</title>
 <meta name="description" content="${attr(desc)}">
 <link rel="canonical" href="${url}">
-<meta name="theme-color" content="#06344C">
+<meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website"><meta property="og:site_name" content="McLean Beach Holiday Park"><meta property="og:locale" content="en_AU">
 <meta property="og:title" content="${attr(title)}"><meta property="og:description" content="${attr(desc)}"><meta property="og:url" content="${url}">
 <meta property="og:image" content="${PARK.site}assets/img/${og}"><meta property="og:image:alt" content="${attr(ALT[og.replace(/-\d+\.jpg$/, '')])}"><meta name="twitter:card" content="summary_large_image">
@@ -230,7 +266,7 @@ export function page({ file, title, desc, crumb, og, hero, faq, body, scene }) {
 <script>setTimeout(function(){if(!window.__mb)document.documentElement.className='no-js'},6000)</script>
 <noscript><style>.accordion .collapse:not(.show){display:block}</style></noscript>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/montserrat-latin-wght-normal.woff2" crossorigin>
-${scene === 'home' ? `<link rel="preload" as="image" type="image/webp" media="(max-width: 767px)" href="assets/img/${hero}-phone.webp" fetchpriority="high">\n` : ''}<link rel="preload" as="image" type="image/webp"${scene === 'home' ? ' media="(min-width: 768px)"' : ''} imagesrcset="${m.ws.map(w => `assets/img/${hero}-${w}.webp ${w}w`).join(', ')}" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" imagesrcset="${m.ws.filter(w => w <= 1920).map(w => `assets/img/${hero}-${w}.webp ${w}w`).join(', ')}" imagesizes="${file === 'index.html' ? '100vw' : '(max-width: 991px) 100vw, 640px'}" fetchpriority="high">
 <link rel="stylesheet" href="assets/vendor/bootstrap-5.3.9.custom.min.css">
 <link rel="stylesheet" href="css/style.css">
 <script type="module" src="js/main.js"></script>
