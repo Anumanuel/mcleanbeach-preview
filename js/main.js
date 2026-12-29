@@ -30,17 +30,40 @@ feature('header', () => {
   $('[data-year]').textContent = new Date().getFullYear();
 });
 
-/* Hero photos: change only when someone picks one */
+/* Hero photos: slide along by themselves, or when someone picks or swipes */
 feature('hero photos', () => {
   const box = $('[data-hero]'), dots = $('.hero__dots'); if (!box) return;
-  const b = $$('button', dots); let slides = [$('picture', box)], turn = 0, now = 0;
+  const b = $$('[aria-pressed]', dots), pause = $('.hero__pause', dots); let slides = [$('picture', box)], turn = 0, now = 0, shown = 0;
   const load = () => { const t = $('template', box); if (!t) return; const extra = [...t.content.children]; extra.forEach(p => p.classList.add('is-off')); t.replaceWith(...extra); slides = $$('picture', box); };
-  const show = async i => { load(); now = i; const n = ++turn, img = $('img', slides[i]); img.loading = 'eager'; b.forEach((x, k) => x.setAttribute('aria-pressed', String(k === i))); await img.decode().catch(() => {}); if (n === turn) slides.forEach((s, k) => s.classList.toggle('is-off', k !== i)); };
+  const ready = i => { load(); const img = $('img', slides[i]); img.loading = 'eager'; return img.decode().catch(() => {}); };
+  const show = async (i, way = i < now ? -1 : 1) => {
+    if (i === now) return wait();
+    const n = ++turn; now = i; b.forEach((x, k) => x.setAttribute('aria-pressed', String(k === i)));
+    await ready(i); if (n !== turn) return;
+    const last = shown; shown = i;
+    slides.forEach((s, k) => { s.getAnimations().forEach(a => a.cancel()); s.classList.toggle('is-off', k !== i); });
+    if (!calm.matches && last !== i) {
+      const slide = { duration: 950, easing: 'cubic-bezier(.6,.02,.15,1)' };
+      slides[i].animate({ transform: [`translateX(${way * 100}%)`, 'none'] }, slide);
+      slides[last].animate({ transform: ['none', `translateX(${way * -100}%)`], visibility: ['visible', 'visible'] }, slide);
+    }
+    start();
+  };
+  // every 5 seconds; holds while it is off screen, in use, behind a pop-up or paused
+  let timer, on = !calm.matches, seen = true;
+  const busy = () => !seen || document.hidden || dots.matches(':hover') || !!$('.modal.show, .offcanvas.show') || !!box.closest('.hero__box').querySelector(':focus-visible');
+  const wait = () => { clearTimeout(timer); if (on) timer = setTimeout(() => busy() ? wait() : show((now + 1) % b.length, 1), 5000); };
+  const start = () => { if (on) ready((now + 1) % b.length); wait(); };
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(box);
+  if (on) { document.readyState === 'complete' ? start() : addEventListener('load', start); }
+  pause.hidden = calm.matches;
+  pause.addEventListener('click', () => { on = !on; pause.classList.toggle('is-paused', !on); pause.setAttribute('aria-label', on ? 'Pause the photos' : 'Play the photos'); wait(); });
+  calm.addEventListener('change', () => { on = !calm.matches; pause.hidden = calm.matches; wait(); });
   b.forEach((x, i) => x.addEventListener('click', () => show(i))); dots.hidden = false;
   // on phones: swipe the photo sideways
   const area = box.closest('.hero__box'); let from = null;
   area.addEventListener('touchstart', e => { from = e.touches.length === 1 && !e.target.closest('form') ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
-  area.addEventListener('touchend', e => { if (!from) return; const t = e.changedTouches[0], x = t.clientX - from[0], y = t.clientY - from[1]; from = null; if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.5) show((now + (x < 0 ? 1 : b.length - 1)) % b.length); }, { passive: true });
+  area.addEventListener('touchend', e => { if (!from) return; const t = e.changedTouches[0], x = t.clientX - from[0], y = t.clientY - from[1]; from = null; if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.5) show((now + (x < 0 ? 1 : b.length - 1)) % b.length, x < 0 ? 1 : -1); }, { passive: true });
 });
 
 /* Links to a closed accordion panel open it */
@@ -161,7 +184,9 @@ feature('galleries', () => {
     const first = +g.dataset.start; if (first) requestAnimationFrame(() => s.go(first, false));
   });
   $$('[data-mini]').forEach(m => {
-    const list = $('ul', m), s = slider(list); if (matchMedia('(hover: none)').matches) list.tabIndex = 0; // swipeable, so reachable by keyboard too
+    const list = $('ul', m), dots = document.createElement('span'); dots.className = 'stay__dots'; dots.setAttribute('aria-hidden', 'true');
+    dots.append(...[...list.children].map((_, i) => { const d = document.createElement('i'); d.classList.toggle('on', !i); return d; })); m.append(dots);
+    const s = slider(list, i => [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i))); if (matchMedia('(hover: none)').matches) list.tabIndex = 0; // swipeable, so reachable by keyboard too
     $$('button', m).forEach(b => { b.hidden = false; b.addEventListener('click', () => 'next' in b.dataset ? s.next() : s.prev()); });
   });
 });
