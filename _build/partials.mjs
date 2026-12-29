@@ -187,7 +187,7 @@ export const faqs = (key, h2, extra = '') => `<section class="sec faq" id="faqs"
 
 export const reviewsShort = i => `<section class="sec revs revs--short" aria-labelledby="rev-h">
   <div class="wrap revs__short">
-    <h2 id="rev-h">What our guests say</h2>
+    <h2 id="rev-h">What our <span class="hl">guests say</span></h2>
     <figure class="quote"><blockquote><p>${REVIEWS[i].q}</p></blockquote><figcaption>${REVIEWS[i].t}</figcaption></figure>
     <p class="btns"><a class="b b-line" href="${URLS.taRead}" target="_blank" rel="noopener">Read all reviews</a><a class="b b-line" href="${URLS.google}" target="_blank" rel="noopener">Leave a Google review</a></p>
   </div>
@@ -208,7 +208,7 @@ export const findUs = `<section class="sec find" id="find-us">
 export const enquiry = `<section class="enq" id="enquiry"><div class="wrap"><div class="enq__in">
     <div class="enq__hours">
       ${pic('river-blue', { cls: 'enq__pic', alt: '', pos: '50% 60%', sizes: '(max-width: 991px) 100vw, 40vw' })}
-      <h2>Reception hours</h2>
+      <h2>Reception <span class="hl">hours</span></h2>
       <dl class="hours">
         <div><dt>Monday to Friday</dt><dd>8:30 am – 5:00 pm</dd></div>
         <div><dt>Saturday and Sunday</dt><dd>9:00 am – 4:00 pm</dd></div>
@@ -219,7 +219,7 @@ export const enquiry = `<section class="enq" id="enquiry"><div class="wrap"><div
       <p>Hours may be extended in peak season. Late check-ins welcome when arranged before 5:00 pm.</p>
     </div>
     <div class="enq__panel">
-      <h2>Contact us</h2>
+      <h2>Contact <span class="hl">us</span></h2>
       <p>Let us know if you have any questions, or call <a href="${PARK.tel}">${PARK.phone}</a>.</p>
       <form class="form" data-enquiry action="mailto:${PARK.email}" method="post" enctype="text/plain" novalidate>
         <div class="f f--half"><label for="f-name">Name <span>(required)</span></label><input id="f-name" name="name" autocomplete="name" required><p class="f__e" id="f-name-e" hidden></p></div>
@@ -258,7 +258,7 @@ export function page({ file, title, desc, crumb, og, hero, faq, body }) {
 <title>${attr(title)}</title>
 <meta name="description" content="${attr(desc)}">
 <link rel="canonical" href="${url}">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#052B40">
 <meta property="og:type" content="website"><meta property="og:site_name" content="McLean Beach Holiday Park"><meta property="og:locale" content="en_AU">
 <meta property="og:title" content="${attr(title)}"><meta property="og:description" content="${attr(desc)}"><meta property="og:url" content="${url}">
 <meta property="og:image" content="${PARK.site}assets/img/${og}"><meta property="og:image:alt" content="${attr(ALT[og.replace(/-\d+\.jpg$/, '')])}"><meta name="twitter:card" content="summary_large_image">
